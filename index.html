@@ -199,7 +199,7 @@ main{min-width:0}
   border-bottom:1px solid var(--line);
   padding:8px 18px;
  }
- .nav-ready main > section{scroll-margin-top:76px}
+ .nav-ready main > section,.nav-ready #bancoDeberes{scroll-margin-top:76px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -929,7 +929,6 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
    <a href="#semana5">Semana 5 · Ecuaciones de valor equivalente</a>
    <a href="#semana6">Semana 6 · Anualidades</a>
    <a href="#semana7">Semana 7 · Gradientes</a>
-   <a href="#bancoDeberes">Banco de deberes</a>
    <a href="#calculadoraGeneral">Calculadora general</a>
   </nav>
  </aside>
@@ -1127,6 +1126,327 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
 <div class="result" id="r2e5"></div>
 <p class="small">Resultado original: capital de $150.000.</p>
 </div>
+
+<!-- ================= BANCO DE DEBERES ================= -->
+
+<section id="bancoDeberes">
+
+ <div class="week-title">
+
+  <span class="week-label">UNIDAD I · ACTIVIDADES</span>
+
+  <h2>Banco de deberes — Semana 2</h2>
+
+  <p>Ejercicios enviados por la docente para practicar y resolver</p>
+
+ </div>
+
+ <div class="intro">
+
+  En este apartado se reúnen los deberes y ejercicios complementarios de Ingeniería Económica. Puedes modificar los datos de cada problema y utilizar el botón para obtener el procedimiento y el resultado automáticamente.
+
+ </div>
+
+ <h2>1. Valor presente y descuento racional simple</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 1. Valor presente de $1.100</h3>
+
+  <p><strong>Enunciado:</strong> Se pagarán $1.100 dentro de un año. La tasa simple es 10 % anual. Hallar el valor presente (descuento racional simple) y el descuento.</p>
+
+  <p><strong>Fórmulas:</strong></p>
+
+  <div class="formula">VP = F / (1 + i × n)</div>
+
+  <div class="formula">D = F − VP</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd1f">Valor futuro F ($)</label><input id="bd1f" type="number" value="1100" step="any"></div>
+
+   <div><label for="bd1i">Tasa anual (%)</label><input id="bd1i" type="number" value="10" step="any"></div>
+
+   <div><label for="bd1n">Tiempo (años)</label><input id="bd1n" type="number" value="1" step="any"></div>
+
+  </div>
+
+  <button onclick="deberValorPresente()">Resolver ejercicio 1</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd1"></div>
+
+  <p class="small">Resultado original: VP = $1.000,00 y D = $100,00.</p>
+
+ </div>
+
+ <h2>2. Rendimiento de una inversión</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 2. Rendimiento con dividendos</h3>
+
+  <p><strong>Enunciado:</strong> Una inversión de $40.000 se vende por $43.500 luego de 1 año, 7 meses y 21 días y, además, pagó dividendos por $1.200. ¿Cuál es su tasa de rendimiento?</p>
+
+  <p><strong>Fórmulas:</strong></p>
+
+  <div class="formula">G = Vf − Vi + D</div>
+
+  <div class="formula">R = G / Vi</div>
+
+  <div class="formula">R anual = R / n</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd2vi">Valor inicial Vi ($)</label><input id="bd2vi" type="number" value="40000" step="any"></div>
+
+   <div><label for="bd2vf">Valor final Vf ($)</label><input id="bd2vf" type="number" value="43500" step="any"></div>
+
+   <div><label for="bd2div">Dividendos ($)</label><input id="bd2div" type="number" value="1200" step="any"></div>
+
+   <div><label for="bd2a">Años</label><input id="bd2a" type="number" value="1" step="any"></div>
+
+   <div><label for="bd2m">Meses</label><input id="bd2m" type="number" value="7" step="any"></div>
+
+   <div><label for="bd2d">Días</label><input id="bd2d" type="number" value="21" step="any"></div>
+
+  </div>
+
+  <button onclick="deberRendimiento()">Resolver ejercicio 2</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd2"></div>
+
+  <p class="small">Se utiliza año comercial de 360 días. Resultado original: rendimiento del período 11,75 % y rendimiento anual aproximado 7,16 %.</p>
+
+ </div>
+
+ <h2>3. Cálculo del capital</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 5. Capital que produce $3.500 de intereses</h3>
+
+  <p><strong>Enunciado:</strong> ¿Qué capital produce $3.500 por concepto de intereses en 18 meses al 7,5 % simple anual?</p>
+
+  <div class="formula">C = I / (i × n)</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd5I">Interés ($)</label><input id="bd5I" type="number" value="3500" step="any"></div>
+
+   <div><label for="bd5i">Tasa anual (%)</label><input id="bd5i" type="number" value="7.5" step="any"></div>
+
+   <div><label for="bd5m">Tiempo (meses)</label><input id="bd5m" type="number" value="18" step="any"></div>
+
+  </div>
+
+  <button onclick="deberCapital()">Resolver ejercicio 5</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd5"></div>
+
+  <p class="small">Resultado original: C = $31.111,11 y M = $34.611,11.</p>
+
+ </div>
+
+ <h2>4. Cálculo del tiempo en días</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 6. Tiempo para producir $7.000 de interés</h3>
+
+  <p><strong>Enunciado:</strong> ¿En cuántos días un capital de $65.000 produce intereses de $7.000, si se invierte al 8,25 % simple anual?</p>
+
+  <div class="formula">n = I / (C × i)</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd6c">Capital ($)</label><input id="bd6c" type="number" value="65000" step="any"></div>
+
+   <div><label for="bd6I">Interés ($)</label><input id="bd6I" type="number" value="7000" step="any"></div>
+
+   <div><label for="bd6i">Tasa anual (%)</label><input id="bd6i" type="number" value="8.25" step="any"></div>
+
+   <div><label for="bd6base">Días por año</label><input id="bd6base" type="number" value="360" step="any"></div>
+
+  </div>
+
+  <button onclick="deberTiempoDias()">Resolver ejercicio 6</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd6"></div>
+
+  <p class="small">Resultado original: 1,3054 años, aproximadamente 469,93 días.</p>
+
+ </div>
+
+ <h2>5. Cálculo de la tasa anual</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 7. Tasa de interés simple anual</h3>
+
+  <p><strong>Enunciado:</strong> ¿Cuál es la tasa de interés simple anual, si un capital de $17.500 genera $750 de intereses en 65 días?</p>
+
+  <div class="formula">i = I / (C × n)</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd7c">Capital ($)</label><input id="bd7c" type="number" value="17500" step="any"></div>
+
+   <div><label for="bd7I">Interés ($)</label><input id="bd7I" type="number" value="750" step="any"></div>
+
+   <div><label for="bd7d">Tiempo (días)</label><input id="bd7d" type="number" value="65" step="any"></div>
+
+   <div><label for="bd7base">Días por año</label><input id="bd7base" type="number" value="360" step="any"></div>
+
+  </div>
+
+  <button onclick="deberTasa()">Resolver ejercicio 7</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd7"></div>
+
+  <p class="small">Resultado original: 23,74 % anual aproximadamente.</p>
+
+ </div>
+
+ <h2>6. Tiempo para duplicar un capital</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 8. Duplicación del capital</h3>
+
+  <p><strong>Enunciado:</strong> ¿En cuánto tiempo se duplica un capital que se invierte con un tipo de interés del 11,8 % simple anual?</p>
+
+  <p>Cuando el monto es el doble del capital, el interés generado es igual al capital inicial: I = C.</p>
+
+  <div class="formula">n = 1 / i</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd8i">Tasa anual (%)</label><input id="bd8i" type="number" value="11.8" step="any"></div>
+
+   <div><label for="bd8base">Días por año</label><input id="bd8base" type="number" value="360" step="any"></div>
+
+  </div>
+
+  <button onclick="deberDuplicacion()">Resolver ejercicio 8</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd8"></div>
+
+  <p class="small">Resultado original: 8,4746 años, aproximadamente 3.050,85 días.</p>
+
+ </div>
+
+ <h2>7. Monto para cancelar un préstamo</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 9. Cancelación de un préstamo a los siete meses</h3>
+
+  <p><strong>Enunciado:</strong> ¿Con cuánto se cancela a los siete meses un préstamo por $8.250 si se cargan intereses del 17,5 % simple anual?</p>
+
+  <div class="formula">I = C × i × n</div>
+
+  <div class="formula">M = C + I</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd9c">Capital ($)</label><input id="bd9c" type="number" value="8250" step="any"></div>
+
+   <div><label for="bd9i">Tasa anual (%)</label><input id="bd9i" type="number" value="17.5" step="any"></div>
+
+   <div><label for="bd9m">Tiempo (meses)</label><input id="bd9m" type="number" value="7" step="any"></div>
+
+  </div>
+
+  <button onclick="deberMonto()">Resolver ejercicio 9</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd9"></div>
+
+  <p class="small">Resultado original: interés $842,19 y monto $9.092,19.</p>
+
+ </div>
+
+ <h2>8. Comparación de tasas de interés</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 10. Tasa anual frente a tasa trimestral</h3>
+
+  <p><strong>Enunciado:</strong> ¿Qué produce más intereses: invertir al 9,76 % simple anual o al 2,44 % trimestral?</p>
+
+  <div class="formula">Tasa anual equivalente = tasa trimestral × 4</div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd10a">Tasa anual (%)</label><input id="bd10a" type="number" value="9.76" step="any"></div>
+
+   <div><label for="bd10t">Tasa trimestral (%)</label><input id="bd10t" type="number" value="2.44" step="any"></div>
+
+   <div><label for="bd10q">Trimestres por año</label><input id="bd10q" type="number" value="4" step="any"></div>
+
+  </div>
+
+  <button onclick="deberCompararTasas()">Resolver ejercicio 10</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd10"></div>
+
+  <p class="small">Resultado original: ambas alternativas producen el mismo rendimiento anual simple, 9,76 %.</p>
+
+ </div>
+
+ <h2>9. Ecuaciones de valor</h2>
+
+ <div class="exercise">
+
+  <h3>Ejercicio 11. Pago único en una fecha focal</h3>
+
+  <p><strong>Enunciado:</strong> B debe $1.000 por un préstamo con vencimiento en 6 meses, contratado originalmente a 1 año y medio a la tasa de 4 %, y debe además $2.500 con vencimiento en 9 meses, sin intereses. Desea pagar $2.000 de inmediato y liquidar el saldo mediante un pago único dentro de un año. Suponiendo un rendimiento de 5 % y considerando la fecha focal dentro de un año, determinar el pago único.</p>
+
+  <div class="intro">
+
+   <strong>Procedimiento:</strong> primero se calcula el monto del préstamo original. Después se trasladan las dos deudas y el pago inmediato a la fecha focal de un año, utilizando interés simple del 5 %.
+
+  </div>
+
+  <div class="calc-grid">
+
+   <div><label for="bd11c1">Préstamo original ($)</label><input id="bd11c1" type="number" value="1000" step="any"></div>
+
+   <div><label for="bd11ip">Tasa del préstamo (%)</label><input id="bd11ip" type="number" value="4" step="any"></div>
+
+   <div><label for="bd11np">Plazo original (años)</label><input id="bd11np" type="number" value="1.5" step="any"></div>
+
+   <div><label for="bd11m2">Segunda deuda ($)</label><input id="bd11m2" type="number" value="2500" step="any"></div>
+
+   <div><label for="bd11p">Pago inmediato ($)</label><input id="bd11p" type="number" value="2000" step="any"></div>
+
+   <div><label for="bd11i">Rendimiento anual (%)</label><input id="bd11i" type="number" value="5" step="any"></div>
+
+   <div><label for="bd11v1">Vencimiento primera deuda (meses)</label><input id="bd11v1" type="number" value="6" step="any"></div>
+
+   <div><label for="bd11v2">Vencimiento segunda deuda (meses)</label><input id="bd11v2" type="number" value="9" step="any"></div>
+
+   <div><label for="bd11f">Fecha focal (meses)</label><input id="bd11f" type="number" value="12" step="any"></div>
+
+  </div>
+
+  <button onclick="deberEcuacionValor()">Resolver ejercicio 11</button>
+  <button type="button" data-restablecer-deber>Restablecer valores</button>
+
+  <div class="result" id="rbd11"></div>
+
+  <p class="small">Resultado original: pago único de $1.517,75.</p>
+
+ </div>
+
+</section>
 
 </section>
 
@@ -1686,8 +2006,6 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
 
 </section>
 
-<!-- ================= BANCO DE DEBERES ================= -->
-
 <section id="s4semana">
  <div class="week-title">
   <span class="week-label">UNIDAD I · SEMANA 4</span>
@@ -1926,316 +2244,6 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
   #semana7 .result { overflow-x: auto; }
  </style>
  <p class="small">Material de clase: S7-U2_IE_2C.pdf, Ing. María del Pilar Avilés V. Lectura complementaria: EXTR-GRADIENTES.pdf, capítulo 6.</p>
-</section>
-
-<section id="bancoDeberes">
-
- <div class="week-title">
-
-  <span class="week-label">UNIDAD I · ACTIVIDADES</span>
-
-  <h2>Banco de deberes</h2>
-
-  <p>Ejercicios enviados por la docente para practicar y resolver</p>
-
- </div>
-
- <div class="intro">
-
-  En este apartado se reúnen los deberes y ejercicios complementarios de Ingeniería Económica. Puedes modificar los datos de cada problema y utilizar el botón para obtener el procedimiento y el resultado automáticamente.
-
- </div>
-
- <h2>1. Valor presente y descuento racional simple</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 1. Valor presente de $1.100</h3>
-
-  <p><strong>Enunciado:</strong> Se pagarán $1.100 dentro de un año. La tasa simple es 10 % anual. Hallar el valor presente (descuento racional simple) y el descuento.</p>
-
-  <p><strong>Fórmulas:</strong></p>
-
-  <div class="formula">VP = F / (1 + i × n)</div>
-
-  <div class="formula">D = F − VP</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd1f">Valor futuro F ($)</label><input id="bd1f" type="number" value="1100" step="any"></div>
-
-   <div><label for="bd1i">Tasa anual (%)</label><input id="bd1i" type="number" value="10" step="any"></div>
-
-   <div><label for="bd1n">Tiempo (años)</label><input id="bd1n" type="number" value="1" step="any"></div>
-
-  </div>
-
-  <button onclick="deberValorPresente()">Resolver ejercicio 1</button>
-
-  <div class="result" id="rbd1"></div>
-
-  <p class="small">Resultado original: VP = $1.000,00 y D = $100,00.</p>
-
- </div>
-
- <h2>2. Rendimiento de una inversión</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 2. Rendimiento con dividendos</h3>
-
-  <p><strong>Enunciado:</strong> Una inversión de $40.000 se vende por $43.500 luego de 1 año, 7 meses y 21 días y, además, pagó dividendos por $1.200. ¿Cuál es su tasa de rendimiento?</p>
-
-  <p><strong>Fórmulas:</strong></p>
-
-  <div class="formula">G = Vf − Vi + D</div>
-
-  <div class="formula">R = G / Vi</div>
-
-  <div class="formula">R anual = R / n</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd2vi">Valor inicial Vi ($)</label><input id="bd2vi" type="number" value="40000" step="any"></div>
-
-   <div><label for="bd2vf">Valor final Vf ($)</label><input id="bd2vf" type="number" value="43500" step="any"></div>
-
-   <div><label for="bd2div">Dividendos ($)</label><input id="bd2div" type="number" value="1200" step="any"></div>
-
-   <div><label for="bd2a">Años</label><input id="bd2a" type="number" value="1" step="any"></div>
-
-   <div><label for="bd2m">Meses</label><input id="bd2m" type="number" value="7" step="any"></div>
-
-   <div><label for="bd2d">Días</label><input id="bd2d" type="number" value="21" step="any"></div>
-
-  </div>
-
-  <button onclick="deberRendimiento()">Resolver ejercicio 2</button>
-
-  <div class="result" id="rbd2"></div>
-
-  <p class="small">Se utiliza año comercial de 360 días. Resultado original: rendimiento del período 11,75 % y rendimiento anual aproximado 7,16 %.</p>
-
- </div>
-
- <h2>3. Cálculo del capital</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 5. Capital que produce $3.500 de intereses</h3>
-
-  <p><strong>Enunciado:</strong> ¿Qué capital produce $3.500 por concepto de intereses en 18 meses al 7,5 % simple anual?</p>
-
-  <div class="formula">C = I / (i × n)</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd5I">Interés ($)</label><input id="bd5I" type="number" value="3500" step="any"></div>
-
-   <div><label for="bd5i">Tasa anual (%)</label><input id="bd5i" type="number" value="7.5" step="any"></div>
-
-   <div><label for="bd5m">Tiempo (meses)</label><input id="bd5m" type="number" value="18" step="any"></div>
-
-  </div>
-
-  <button onclick="deberCapital()">Resolver ejercicio 5</button>
-
-  <div class="result" id="rbd5"></div>
-
-  <p class="small">Resultado original: C = $31.111,11 y M = $34.611,11.</p>
-
- </div>
-
- <h2>4. Cálculo del tiempo en días</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 6. Tiempo para producir $7.000 de interés</h3>
-
-  <p><strong>Enunciado:</strong> ¿En cuántos días un capital de $65.000 produce intereses de $7.000, si se invierte al 8,25 % simple anual?</p>
-
-  <div class="formula">n = I / (C × i)</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd6c">Capital ($)</label><input id="bd6c" type="number" value="65000" step="any"></div>
-
-   <div><label for="bd6I">Interés ($)</label><input id="bd6I" type="number" value="7000" step="any"></div>
-
-   <div><label for="bd6i">Tasa anual (%)</label><input id="bd6i" type="number" value="8.25" step="any"></div>
-
-   <div><label for="bd6base">Días por año</label><input id="bd6base" type="number" value="360" step="any"></div>
-
-  </div>
-
-  <button onclick="deberTiempoDias()">Resolver ejercicio 6</button>
-
-  <div class="result" id="rbd6"></div>
-
-  <p class="small">Resultado original: 1,3054 años, aproximadamente 469,93 días.</p>
-
- </div>
-
- <h2>5. Cálculo de la tasa anual</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 7. Tasa de interés simple anual</h3>
-
-  <p><strong>Enunciado:</strong> ¿Cuál es la tasa de interés simple anual, si un capital de $17.500 genera $750 de intereses en 65 días?</p>
-
-  <div class="formula">i = I / (C × n)</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd7c">Capital ($)</label><input id="bd7c" type="number" value="17500" step="any"></div>
-
-   <div><label for="bd7I">Interés ($)</label><input id="bd7I" type="number" value="750" step="any"></div>
-
-   <div><label for="bd7d">Tiempo (días)</label><input id="bd7d" type="number" value="65" step="any"></div>
-
-   <div><label for="bd7base">Días por año</label><input id="bd7base" type="number" value="360" step="any"></div>
-
-  </div>
-
-  <button onclick="deberTasa()">Resolver ejercicio 7</button>
-
-  <div class="result" id="rbd7"></div>
-
-  <p class="small">Resultado original: 23,74 % anual aproximadamente.</p>
-
- </div>
-
- <h2>6. Tiempo para duplicar un capital</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 8. Duplicación del capital</h3>
-
-  <p><strong>Enunciado:</strong> ¿En cuánto tiempo se duplica un capital que se invierte con un tipo de interés del 11,8 % simple anual?</p>
-
-  <p>Cuando el monto es el doble del capital, el interés generado es igual al capital inicial: I = C.</p>
-
-  <div class="formula">n = 1 / i</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd8i">Tasa anual (%)</label><input id="bd8i" type="number" value="11.8" step="any"></div>
-
-   <div><label for="bd8base">Días por año</label><input id="bd8base" type="number" value="360" step="any"></div>
-
-  </div>
-
-  <button onclick="deberDuplicacion()">Resolver ejercicio 8</button>
-
-  <div class="result" id="rbd8"></div>
-
-  <p class="small">Resultado original: 8,4746 años, aproximadamente 3.050,85 días.</p>
-
- </div>
-
- <h2>7. Monto para cancelar un préstamo</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 9. Cancelación de un préstamo a los siete meses</h3>
-
-  <p><strong>Enunciado:</strong> ¿Con cuánto se cancela a los siete meses un préstamo por $8.250 si se cargan intereses del 17,5 % simple anual?</p>
-
-  <div class="formula">I = C × i × n</div>
-
-  <div class="formula">M = C + I</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd9c">Capital ($)</label><input id="bd9c" type="number" value="8250" step="any"></div>
-
-   <div><label for="bd9i">Tasa anual (%)</label><input id="bd9i" type="number" value="17.5" step="any"></div>
-
-   <div><label for="bd9m">Tiempo (meses)</label><input id="bd9m" type="number" value="7" step="any"></div>
-
-  </div>
-
-  <button onclick="deberMonto()">Resolver ejercicio 9</button>
-
-  <div class="result" id="rbd9"></div>
-
-  <p class="small">Resultado original: interés $842,19 y monto $9.092,19.</p>
-
- </div>
-
- <h2>8. Comparación de tasas de interés</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 10. Tasa anual frente a tasa trimestral</h3>
-
-  <p><strong>Enunciado:</strong> ¿Qué produce más intereses: invertir al 9,76 % simple anual o al 2,44 % trimestral?</p>
-
-  <div class="formula">Tasa anual equivalente = tasa trimestral × 4</div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd10a">Tasa anual (%)</label><input id="bd10a" type="number" value="9.76" step="any"></div>
-
-   <div><label for="bd10t">Tasa trimestral (%)</label><input id="bd10t" type="number" value="2.44" step="any"></div>
-
-   <div><label for="bd10q">Trimestres por año</label><input id="bd10q" type="number" value="4" step="any"></div>
-
-  </div>
-
-  <button onclick="deberCompararTasas()">Resolver ejercicio 10</button>
-
-  <div class="result" id="rbd10"></div>
-
-  <p class="small">Resultado original: ambas alternativas producen el mismo rendimiento anual simple, 9,76 %.</p>
-
- </div>
-
- <h2>9. Ecuaciones de valor</h2>
-
- <div class="exercise">
-
-  <h3>Ejercicio 11. Pago único en una fecha focal</h3>
-
-  <p><strong>Enunciado:</strong> B debe $1.000 por un préstamo con vencimiento en 6 meses, contratado originalmente a 1 año y medio a la tasa de 4 %, y debe además $2.500 con vencimiento en 9 meses, sin intereses. Desea pagar $2.000 de inmediato y liquidar el saldo mediante un pago único dentro de un año. Suponiendo un rendimiento de 5 % y considerando la fecha focal dentro de un año, determinar el pago único.</p>
-
-  <div class="intro">
-
-   <strong>Procedimiento:</strong> primero se calcula el monto del préstamo original. Después se trasladan las dos deudas y el pago inmediato a la fecha focal de un año, utilizando interés simple del 5 %.
-
-  </div>
-
-  <div class="calc-grid">
-
-   <div><label for="bd11c1">Préstamo original ($)</label><input id="bd11c1" type="number" value="1000" step="any"></div>
-
-   <div><label for="bd11ip">Tasa del préstamo (%)</label><input id="bd11ip" type="number" value="4" step="any"></div>
-
-   <div><label for="bd11np">Plazo original (años)</label><input id="bd11np" type="number" value="1.5" step="any"></div>
-
-   <div><label for="bd11m2">Segunda deuda ($)</label><input id="bd11m2" type="number" value="2500" step="any"></div>
-
-   <div><label for="bd11p">Pago inmediato ($)</label><input id="bd11p" type="number" value="2000" step="any"></div>
-
-   <div><label for="bd11i">Rendimiento anual (%)</label><input id="bd11i" type="number" value="5" step="any"></div>
-
-   <div><label for="bd11v1">Vencimiento primera deuda (meses)</label><input id="bd11v1" type="number" value="6" step="any"></div>
-
-   <div><label for="bd11v2">Vencimiento segunda deuda (meses)</label><input id="bd11v2" type="number" value="9" step="any"></div>
-
-   <div><label for="bd11f">Fecha focal (meses)</label><input id="bd11f" type="number" value="12" step="any"></div>
-
-  </div>
-
-  <button onclick="deberEcuacionValor()">Resolver ejercicio 11</button>
-
-  <div class="result" id="rbd11"></div>
-
-  <p class="small">Resultado original: pago único de $1.517,75.</p>
-
- </div>
-
 </section>
 
 <!-- ================= CALCULADORA GENERAL ================= -->
@@ -3059,6 +3067,15 @@ function calcularDescuento(){
  );
 
 }
+
+document.getElementById('bancoDeberes').addEventListener('click', event => {
+ if (!event.target.matches('[data-restablecer-deber]')) return;
+ const exercise = event.target.closest('.exercise');
+ exercise.querySelectorAll('input').forEach(input => {
+  input.value = input.defaultValue;
+ });
+ ocultar(exercise.querySelector('.result').id);
+});
 
 /* ================= FUNCIONES DEL BANCO DE DEBERES ================= */
 
