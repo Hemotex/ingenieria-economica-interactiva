@@ -73,17 +73,17 @@ header:after{right:-100px;bottom:-180px}
 
 .header-content{position:relative;z-index:1}
 
-.logo{
-width:75px;
-height:75px;
+.section-nav .logo{
+width:62px;
+height:62px;
 background:#ffffff;
 border:3px solid var(--gold);
 border-radius:50%;
 display:flex;
 align-items:center;
 justify-content:center;
-margin:0 auto 12px;
-color:#000000;
+margin:4px auto 12px;
+color:var(--dark);
 font-weight:800;
 font-size:20px;
 letter-spacing:1px;
@@ -119,7 +119,7 @@ margin-top:12px;
 
 .clock-box{
 margin:17px auto 0;
-display:inline-block;
+width:fit-content;
 padding:9px 20px;
 border:1px solid #ffffff50;
 border-radius:10px;
@@ -140,7 +140,7 @@ font-size:14px;
  position:sticky;
  top:16px;
  align-self:start;
- max-height:calc(100dvh - 32px);
+ height:calc(100dvh - 32px);
  overflow:auto;
  padding:14px;
  background:var(--white);
@@ -188,7 +188,7 @@ main{min-width:0}
 
 @media(max-width:900px){
  .page-layout{display:block;padding-top:16px}
- .sidebar{position:static;max-height:none;margin-bottom:16px}
+ .sidebar{position:static;height:auto;margin-bottom:16px}
  .nav-ready .sidebar{display:none}
  .nav-ready .mobile-nav-bar{
   display:block;
@@ -896,14 +896,11 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
 <header>
 
 <div class="header-content">
-<div class="logo">UAE</div>
 <img src="universidad.jpg" alt="Universidad Agraria del Ecuador" class="imagen-universidad">
 <p class="uni">UNIVERSIDAD AGRARIA DEL ECUADOR</p>
 <p>Facultad de Ciencias Agrarias</p>
 <p>Carrera de Computación en Línea – 6SC</p>
-<h1>Ingeniería Económica</h1>
-<p><strong>UNIDAD I: FUNDAMENTOS DE INGENIERÍA ECONÓMICA</strong></p>
-<p>Interés simple y compuesto</p>
+<h1>Proyecto de Ingeniería Económica</h1>
 <span class="group">GRUPO 8</span>
 <div class="clock-box">
 <div id="fecha">Cargando fecha...</div>
@@ -924,6 +921,7 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
 <div class="page-layout">
  <aside class="sidebar" id="menu-escritorio">
   <nav class="section-nav" aria-label="Secciones de Ingeniería Económica">
+   <div class="logo">UAE</div>
    <a href="#inicio" aria-current="location">Inicio</a>
    <a href="#semana2">Semana 2 · Fundamentos</a>
    <a href="#semana3">Semana 3 · Aplicaciones</a>
