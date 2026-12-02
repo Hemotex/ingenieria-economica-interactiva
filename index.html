@@ -199,7 +199,9 @@ main{min-width:0}
   border-bottom:1px solid var(--line);
   padding:8px 18px;
  }
- .nav-ready main > section,.nav-ready #bancoDeberes{scroll-margin-top:76px}
+ .nav-ready main > section,.nav-ready #bancoDeberes,
+ .nav-ready #s4banco,.nav-ready #s5banco,
+ .nav-ready #semana5 .exercise > h4[id]{scroll-margin-top:76px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -2024,8 +2026,14 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
  <p class="small">Se usan 12 meses, 24 quincenas y 52 semanas por año. El ejercicio de capitalización diaria permite elegir la base anual.</p>
  <h3>Ejemplos resueltos</h3>
  <div id="s4ejemplos"></div>
- <h3>Práctica del anexo 4.2</h3>
- <div id="s4ejercicios"></div>
+ <section id="s4banco" aria-labelledby="s4banco-titulo">
+  <div class="week-title">
+   <span class="week-label">UNIDAD I · ACTIVIDADES</span>
+   <h2 id="s4banco-titulo">Banco de deberes — Semana 4</h2>
+   <p>Práctica del anexo 4.2</p>
+  </div>
+  <div id="s4ejercicios"></div>
+ </section>
  <dialog id="s4detalle" aria-labelledby="s4detalle-titulo">
   <div class="s4-dialog-panel">
    <h3 id="s4detalle-titulo"></h3>
@@ -2053,8 +2061,25 @@ if (location.hash === '#semana6' && performance.getEntriesByType('navigation')[0
  <div id="s5resueltos"></div>
  <h3>Casos con diagramas</h3>
  <div id="s5casos"></div>
- <h3>Tarea</h3>
- <div id="s5tarea"></div>
+ <section id="s5banco" aria-labelledby="s5banco-titulo">
+  <div class="week-title">
+   <span class="week-label">UNIDAD I · ACTIVIDADES</span>
+   <h2 id="s5banco-titulo">Banco de deberes — Semana 5</h2>
+   <p>Ejercicios desarrollados y tareas de ecuaciones de valor</p>
+  </div>
+  <div class="intro">
+   <h3>Ejercicios desarrollados</h3>
+   <ul>
+    <li><a href="#s5e1-titulo">Valor futuro de un depósito de USD 2.000</a></li>
+    <li><a href="#s5e2-titulo">Valor presente de USD 5.000</a></li>
+    <li><a href="#s5e3-titulo">Ecuación de valor y pago en el mes 3</a></li>
+    <li><a href="#s5digna-titulo">Préstamo de Digna Abreu con fecha focal en el mes 4 o el mes 8</a></li>
+    <li><a href="#s5diario-titulo">Liquidación de dos obligaciones con capitalización diaria</a></li>
+   </ul>
+  </div>
+  <h3>Tarea</h3>
+  <div id="s5tarea"></div>
+ </section>
  <dialog id="s5detalle" aria-labelledby="s5detalle-titulo">
   <div class="s5-dialog-panel">
    <h3 id="s5detalle-titulo"></h3>
@@ -4083,12 +4108,12 @@ const importeDiagrama = value => dinero(value===0?0:value).replace('$-', '−$')
  const fmt = value => value !== 0 && Math.abs(value)<1e-6 ? value.toExponential(4) : numero(value);
  const notation = (period, unit) => (unit === 'año' ? 'Año ' : 'Mes ')+periodoVisual(period);
 
- function single({id,title,statement,value,months,r,present=false,note,view='value'}) {
+ function single({id,title,statement,value,months,r,present=false,note,view='value',interest}) {
   return {id,title,statement,note,fields:[
    amount('c',present?'Monto futuro':'Capital inicial',value),
    month('n','Plazo',months),rate(r)
   ], model:v=>present
-   ? monthly({...v,f:0},[flow(v.n,v.c,'Monto futuro')],[flow(0,null,'Valor presente')],{label:'Valor presente',view})
+   ? monthly({...v,f:0},[flow(v.n,v.c,'Monto futuro')],[flow(0,null,'Valor presente')],{label:'Valor presente',view,interest})
    : monthly({...v,f:v.n},[flow(0,v.c,'Capital inicial')],[flow(v.n,null,'Monto acumulado (VF)')],
     {label:'Valor futuro',interest:'inversion',view})};
  }
@@ -4103,7 +4128,7 @@ const importeDiagrama = value => dinero(value===0?0:value).replace('$-', '−$')
 
  const solved = [
   single({id:'e1',title:'1. Valor futuro',statement:'Se depositan $2.000 al 3% efectivo mensual durante 6 meses. ¿Cuál es el monto?',value:2000,months:6,r:3}),
-  single({id:'e2',title:'2. Valor presente',statement:'¿Cuánto se debe invertir hoy para obtener $5.000 dentro de 10 meses al 2% mensual?',value:5000,months:10,r:2,present:true,
+  single({id:'e2',title:'2. Valor presente',statement:'¿Cuánto se debe invertir hoy para obtener $5.000 dentro de 10 meses al 2% mensual?',value:5000,months:10,r:2,present:true,interest:'descuento',
    note:'Con la fórmula de la diapositiva, el resultado es USD 4.101,74. La diapositiva indica USD 4.101,62.'}),
   replacement('e3','3. Ecuación de valor','Una deuda de $3.000 vence hoy y otra de $2.000 vence en 2 meses. Se propone pagar $2.000 hoy y X en 3 meses. Tasa: 2% mensual. Fecha focal: mes 3.',3000,2000,2,2000,3,2)
  ];
@@ -4130,12 +4155,12 @@ const importeDiagrama = value => dinero(value===0?0:value).replace('$-', '−$')
   {
    id:'diario',title:'Liquidación de dos obligaciones con capitalización diaria',
    statement:'Un señor contrae una deuda que debe saldar mediante dos pagos: $30,000.00 en fecha 12 de junio y $45,000.00 el 10 de diciembre. Si el primer pago no se efectuó en la fecha acordada, ¿qué cantidad debería pagar en fecha 5 de noviembre para liquidar completamente la deuda, tomando en cuenta que la tasa de interés acordada era del 54% anual capitalizable diariamente?',
-   note:'El enunciado no indica año. Las fechas iniciales usan 2001 como año de referencia sin bisiesto y pueden editarse. La base anual de 360 días reproduce la tasa diaria de la diapositiva.',
-   fields:[amount('d1','Primera obligación',30000),date('t1','Vencimiento de la primera obligación','2001-06-12'),
-    amount('d2','Segunda obligación',45000),date('t2','Vencimiento de la segunda obligación','2001-12-10'),
-    date('t','Fecha del pago único','2001-11-05'),rate(54,'Tasa nominal anual capitalizable diariamente (%)'),
+   note:'Las fechas editables usan 2026, el año de referencia del taller. La base anual de 360 días reproduce la tasa diaria de la diapositiva.',
+   fields:[amount('d1','Primera obligación',30000),date('t1','Vencimiento de la primera obligación','2026-06-12'),
+    amount('d2','Segunda obligación',45000),date('t2','Vencimiento de la segunda obligación','2026-12-10'),
+    date('t','Fecha del pago único','2026-11-05'),rate(54,'Tasa nominal anual capitalizable diariamente (%)'),
     {key:'base',label:'Base anual para la tasa diaria',value:'360',options:[['360','360 días'],['365','365 días']]},
-    {...date('f','Fecha focal (vacío = fecha del pago)','2001-11-05'),optional:true}],
+    {...date('f','Fecha focal (vacío = fecha del pago)','2026-11-05'),optional:true}],
    model:v=>({i:v.r/(100*Number(v.base)),focal:v.f??v.t,unit:'día',timeLabel:t=>dateFmt.format(t*86400000),
     conversion:'i = ('+fmt(v.r)+' / 100) / '+v.base,label:'Pago único',
     debt:[flow(v.t1,v.d1,'Primera obligación'),flow(v.t2,v.d2,'Segunda obligación')],pay:[flow(v.t,null,'Pago único')]})
@@ -4217,6 +4242,10 @@ const importeDiagrama = value => dinero(value===0?0:value).replace('$-', '−$')
   ];
   if (model.interest === 'inversion') {
    steps.push(paragraph('Interés generado.', 'VF − VP = '+dinero(x)+' − '+dinero(debt[0].value)+' = '+dinero(x-debt[0].value)+'.'));
+  }
+  if (model.interest === 'descuento') {
+   const future = debt[0].value;
+   steps.push(paragraph('Interés generado.', 'VF − VP = '+dinero(future)+' − '+dinero(x)+' = '+dinero(future-x)+'.'));
   }
   if (model.interest === 'prestamo') {
    const total = sum(flows.filter(item=>item.side==='pay').map(item=>item.amount));
@@ -4352,7 +4381,7 @@ const importeDiagrama = value => dinero(value===0?0:value).replace('$-', '−$')
    form.className = 'exercise';
    form.noValidate = true;
    form.setAttribute('aria-labelledby','s5'+id+'-titulo');
-   form.innerHTML = '<h4 id="s5'+id+'-titulo">'+title+'</h4><p>'+statement.replace(/\n/g,'<br>')+'</p>'+
+   form.innerHTML = '<h4 id="s5'+id+'-titulo" tabindex="-1">'+title+'</h4><p>'+statement.replace(/\n/g,'<br>')+'</p>'+
     (note?'<p class="note">'+note+'</p>':'')+'<div class="calc-grid">'+fields.map(field=>control(id,field)).join('')+'</div>'+
     (concept?'':'<button type="submit">Resolver</button><button type="reset">Restablecer valores</button>')+
     '<div class="s5-figure"></div><div aria-live="polite"><div id="'+resultId+'" class="result"></div></div>';
